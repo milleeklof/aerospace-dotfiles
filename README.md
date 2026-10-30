@@ -84,6 +84,8 @@ Skriptet `aerospace/layout.sh` flyttar appar till workspace 5, tilar dem och bal
 
 `layout floating` tar ett fönster ur tiling-trädet. AeroSpace slutar styra dess storlek och position, så det går att dra och skala fritt. Fönstret ligger kvar på sin workspace. Läget sitter på fönstret, inte på workspacen. Växla manuellt med service mode + `f`, eller `aerospace layout floating tiling`.
 
+Hyper + shift + `<tangent>` gör fönstret tilat när det flyttas till en workspace, utom till workspace 1 där det blir flytande.
+
 ## Regler att komma ihåg
 
 - **`[[on-window-detected]]` körs bara när ett fönster skapas.** Redan öppna fönster flyttas inte av en ny regel. Kör `layout.sh restore` eller stäng och öppna appen igen.
@@ -99,6 +101,7 @@ Skriptet `aerospace/layout.sh` flyttar appar till workspace 5, tilar dem och bal
 
 - **Ghostty och flikar.** Varje Ghostty-flik ser AeroSpace som ett eget fönster, och de slåss om samma ram när de tilas. Därför är Ghostty flytande på G och tilat bara i presets. Använd splits (`cmd-d`, `cmd-shift-d`) eller tmux i stället för flikar, och ha ett enda Ghostty-fönster när ett preset körs (skriptet tar bara det första fönstret).
 - **`--all` kan inte kombineras med filterflaggor** i `aerospace list-windows`. Använd `--monitor all`.
+- **Lösenordsrutan** (`com.apple.SecurityAgent`) har en egen regel som gör den flytande utan att flytta den, så den stannar på workspacen där den dyker upp i stället för att fångstregeln skickar den till 1. Touch ID-rutan har ett eget id, `com.apple.LocalAuthentication.UIAgent` (processen `coreautha`), och får samma behandling. Börjar den hamna fel, bekräfta id:t med `aerospace list-windows --monitor all --format '%{window-id}|%{app-bundle-id}|%{app-name}|%{workspace}|%{window-title}'`.
 - **Sioyek och andra appar utan fönster** kan starta utan att skapa ett fönster, och hoppas då över av presets.
 - Ändras bara `layout.sh` behövs ingen omladdning. Ändras `aerospace.toml` laddas den om automatiskt (`auto-reload-config = true`).
 
