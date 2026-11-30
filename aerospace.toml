@@ -297,6 +297,13 @@ run = 'layout floating'
 if.app-id = 'com.apple.LocalAuthentication.UIAgent'
 run = 'layout floating'
 
+# Fångstregler för appar utan egen regel. Vid start av AeroSpace finns inga
+# placerade fönster att utgå från, så då går allt till workspace 1.
+[[on-window-detected]]
+if.during-aerospace-startup = true
+run = ['layout floating', 'move-node-to-workspace 1']
+
+# Annars: samma workspace som appens andra fönster, eller flytande på 1
 [[on-window-detected]]
 if.app-name-regex-substring = '.'
-run = ['layout floating', 'move-node-to-workspace 1']
+run = 'exec-and-forget ~/.config/aerospace/place-unknown.sh'

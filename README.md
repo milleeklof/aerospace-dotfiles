@@ -49,7 +49,7 @@ Service mode: `f` växlar flytande/tiling, `r` återställer layouten (`flatten-
 
 | Workspace | Innehåll |
 |---|---|
-| 1 | Flytande vardagsfönster: Meddelanden, Anteckningar, Foton, Finder, FaceTime, Python-/OpenGL-fönster, allt utan egen regel |
+| 1 | Flytande vardagsfönster: Meddelanden, Anteckningar, Foton, Finder, FaceTime, Python-/OpenGL-fönster, allt utan egen regel som inte redan är öppet någon annanstans |
 | 2–4 | Tillfälliga fönster i helskärm |
 | 5 | Presets |
 | A | Anki |
@@ -90,7 +90,7 @@ Hyper + shift + `<tangent>` gör fönstret tilat när det flyttas till en worksp
 
 - **`[[on-window-detected]]` körs bara när ett fönster skapas.** Redan öppna fönster flyttas inte av en ny regel. Kör `layout.sh restore` eller stäng och öppna appen igen.
 - **Första matchande regel vinner.** Specifika appregler ska stå före fångstregeln.
-- **Fångstregeln står sist** och skickar allt utan egen regel flytande till workspace 1. I `config-version = 2` måste den ha ett `if`, därför `if.app-name-regex-substring = '.'`.
+- **Fångstregeln står sist** och kör `place-unknown.sh` för allt utan egen regel. Har appen redan ett fönster öppet hamnar det nya på samma workspace (helst den jag är på), annars flytande på workspace 1. När AeroSpace startar går allt till 1. I `config-version = 2` måste regeln ha ett `if`, därför `if.app-name-regex-substring = '.'`.
 - **Nya appar:** lägg till en regel i `aerospace.toml` *och* en rad i `home_ws` i `layout.sh`. Bundle-id hittar man med:
 
   ```bash
@@ -118,12 +118,13 @@ brew install --cask karabiner-elements
    mkdir -p ~/.config/aerospace
    ln -s ~/dotfiles/aerospace/aerospace.toml ~/.config/aerospace/aerospace.toml
    ln -s ~/dotfiles/aerospace/layout.sh ~/.config/aerospace/layout.sh
-   chmod +x ~/dotfiles/aerospace/layout.sh
+   ln -s ~/dotfiles/aerospace/place-unknown.sh ~/.config/aerospace/place-unknown.sh
+   chmod +x ~/dotfiles/aerospace/layout.sh ~/dotfiles/aerospace/place-unknown.sh
    ```
 
 2. I Karabiner-Elements: *Complex Modifications → Add your own rule* och klistra in **innehållet** i `karabiner/right-option-hyper.json`. Filen är själva regeln och är inte en importfil, så den ska inte läggas i `~/.config/karabiner/assets/complex_modifications/`.
 3. Ge Karabiner behörigheterna den ber om (Input Monitoring och drivrutinen under Systeminställningar).
-4. `layout.sh` utgår från `/opt/homebrew/bin/aerospace`. På en Intel-Mac är sökvägen `/usr/local/bin/aerospace`.
+4. `layout.sh` och `place-unknown.sh` utgår från `/opt/homebrew/bin/aerospace`. På en Intel-Mac är sökvägen `/usr/local/bin/aerospace`.
 5. Stäng av *Displays have separate Spaces* om du använder flera skärmar, och använd inte Mission Controls Spaces samtidigt.
 
 ## Filer
@@ -133,7 +134,8 @@ dotfiles/
 ├── README.md
 ├── aerospace/
 │   ├── aerospace.toml
-│   └── layout.sh
+│   ├── layout.sh
+│   └── place-unknown.sh
 └── karabiner/
     └── right-option-hyper.json
 ```
