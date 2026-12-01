@@ -303,6 +303,12 @@ run = 'layout floating'
 if.during-aerospace-startup = true
 run = ['layout floating', 'move-node-to-workspace 1']
 
+# På workspace 1 stannar fönstret där och blir flytande, oavsett var appen annars
+# finns. Måste vara en inbyggd regel: via skriptet hinner fönstret tilas först.
+[[on-window-detected]]
+if.workspace = '1'
+run = 'layout floating'
+
 # Annars: samma workspace som appens andra fönster, eller flytande på 1
 [[on-window-detected]]
 if.app-name-regex-substring = '.'

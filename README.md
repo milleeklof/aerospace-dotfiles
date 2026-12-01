@@ -90,7 +90,7 @@ Hyper + shift + `<tangent>` gör fönstret tilat när det flyttas till en worksp
 
 - **`[[on-window-detected]]` körs bara när ett fönster skapas.** Redan öppna fönster flyttas inte av en ny regel. Kör `layout.sh restore` eller stäng och öppna appen igen.
 - **Första matchande regel vinner.** Specifika appregler ska stå före fångstregeln.
-- **Fångstregeln står sist** och kör `place-unknown.sh` för allt utan egen regel. Har appen redan ett fönster öppet hamnar det nya på samma workspace (helst den jag är på), annars flytande på workspace 1. När AeroSpace startar går allt till 1. I `config-version = 2` måste regeln ha ett `if`, därför `if.app-name-regex-substring = '.'`.
+- **Fångstregeln står sist** och kör `place-unknown.sh` för allt utan egen regel. Har appen redan ett fönster öppet hamnar det nya på samma workspace (helst den jag är på), annars flytande på workspace 1. Det gäller inte på workspace 1: en regel med `if.workspace = '1'` före fångstregeln gör fönster som öppnas där flytande direkt, utan att gå via skriptet. När AeroSpace startar går allt till 1. I `config-version = 2` måste regeln ha ett `if`, därför `if.app-name-regex-substring = '.'`.
 - **Nya appar:** lägg till en regel i `aerospace.toml` *och* en rad i `home_ws` i `layout.sh`. Bundle-id hittar man med:
 
   ```bash
