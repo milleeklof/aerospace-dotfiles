@@ -8,7 +8,10 @@ config-version = 2
 
 # You can use it to add commands that run after AeroSpace startup.
 # Available commands : https://nikitabobko.github.io/AeroSpace/commands
-after-startup-command = []
+after-startup-command = [
+    # JankyBorders: white border on focused window, dark grey on others
+    'exec-and-forget /opt/homebrew/bin/borders active_color=0xffffffff inactive_color=0xff454545 width=5.0 style=round'
+]
 
 # Start AeroSpace at login
 start-at-login = true 

@@ -105,6 +105,18 @@ Hyper + shift + `<tangent>` gör fönstret tilat när det flyttas till en worksp
 - **Sioyek och andra appar utan fönster** kan starta utan att skapa ett fönster, och hoppas då över av presets.
 - Ändras bara `layout.sh` behövs ingen omladdning. Ändras `aerospace.toml` laddas den om automatiskt (`auto-reload-config = true`).
 
+## Fönsterramar (JankyBorders)
+
+[JankyBorders](https://github.com/FelixKratz/JankyBorders) ritar en ram runt fönstren: vit runt det fokuserade och mörkgrå runt de andra. AeroSpace startar den via `after-startup-command` i `aerospace.toml`.
+
+```sh
+brew tap FelixKratz/formulae
+brew trust --formula felixkratz/formulae/borders
+brew install borders
+```
+
+Starta den **inte** med `brew services` också, för då startas den två gånger. Färger (`0xAARRGGBB`) och tjocklek ändras i raden i `aerospace.toml`. Kör samma `borders …`-kommando i terminalen för att se ändringen direkt, eftersom det uppdaterar den process som redan körs.
+
 ## Installation
 
 ```bash
