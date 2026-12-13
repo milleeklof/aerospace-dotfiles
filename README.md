@@ -107,7 +107,7 @@ Hyper + shift + `<tangent>` gör fönstret tilat när det flyttas till en worksp
 
 ## Fönsterramar (JankyBorders)
 
-[JankyBorders](https://github.com/FelixKratz/JankyBorders) ritar en ram runt fönstren: vit runt det fokuserade och mörkgrå runt de andra. AeroSpace startar den via `after-startup-command` i `aerospace.toml`.
+[JankyBorders](https://github.com/FelixKratz/JankyBorders) ritar en ram runt fönstren: crimsonröd runt det fokuserade och mörkgrå runt de andra. AeroSpace startar den via `after-startup-command` i `aerospace.toml`.
 
 ```sh
 brew tap FelixKratz/formulae
